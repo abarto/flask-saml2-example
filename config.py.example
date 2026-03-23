@@ -1,0 +1,55 @@
+"""Example configuration for local development.
+
+Copy selected values to `instance/config.py` or export matching environment
+variables before starting Flask.
+"""
+
+SECRET_KEY = 'change-me'
+SESSION_COOKIE_SECURE = False
+
+# Optional explicit entity ID published in SP metadata and used for
+# AudienceRestriction validation by IdPs.
+SAML_SP_ENTITY_ID = 'http://flask-saml2-example'
+
+# NameID format advertised in SP metadata.
+SAML_NAME_ID_FORMAT = 'urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress'
+
+# Optional SP signing material (PEM files). If provided, AuthnRequests can be signed.
+# from flask_saml2.utils import certificate_from_file, private_key_from_file
+# SAML2_SP = {
+#     'certificate': certificate_from_file('keys/sp-certificate.pem'),
+#     'private_key': private_key_from_file('keys/sp-private-key.pem'),
+# }
+
+# Optional extra redirect hosts for RelayState validation.
+# The current host is always allowed.
+ALLOWED_REDIRECT_HOSTS = (
+    'localhost:5000',
+)
+
+# Cache IdP metadata and set request timeout when downloading metadata XML.
+SAML_METADATA_CACHE_TTL_SECONDS = 3600
+SAML_IDP_CONFIG_CACHE_TTL_SECONDS = 3600
+SAML_METADATA_TIMEOUT_SECONDS = 5
+
+# Configure how SAML attributes map into local user profile fields.
+SAML_ATTRIBUTE_MAPPING = {
+    'first_name': ('FirstName', 'first_name', 'givenName'),
+    'last_name': ('LastName', 'last_name', 'surname', 'sn'),
+}
+
+# Example configuration for two IdPs.
+SAML_IDP_SETTINGS = {
+    'example-oktadev': {
+        'display_name': 'Example Okta Dev',
+        'metadata_url': 'https://dev-12345678.okta.com/app/foobar/sso/saml/metadata',
+    },
+    # Optional manual configuration if metadata_url is not available.
+    # 'example-manual': {
+    #     'display_name': 'Example Manual IdP',
+    #     'entity_id': 'urn:example:idp',
+    #     'sso_url': 'https://idp.example.test/sso',
+    #     'slo_url': 'https://idp.example.test/logout',
+    #     'certificate_path': 'keys/idp-signing-cert.pem',
+    # },
+}
