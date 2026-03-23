@@ -4,6 +4,11 @@ This project is a SAML Service Provider (SP) example built with
 [Flask](https://palletsprojects.com/p/flask/) and
 [flask-saml2](https://github.com/mx-moth/flask-saml2).
 
+It is based on the original
+[abarto/flask-pysaml2-example](https://github.com/abarto/flask-pysaml2-example)
+repository, adapted to use `flask-saml2` instead of direct `pysaml2`
+integration.
+
 It demonstrates a complete SP-initiated SSO flow with a pragmatic Flask app
 shape: local session management (`flask-login`), JIT user provisioning, and
 safe post-auth redirects.
